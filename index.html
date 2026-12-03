@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBazar | Fresh & Healthy Organic Food</title>
+    <link rel="shortcut icon" href="./Images/favicon.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+</head>
+
+<body>
+    <!-- Desktop top strip -->
+    <div class="top-strip">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="store-location" href="#"><i class="bi bi-geo-alt"></i><span>Store Location: Lincoln- 344,
+                    Illinois, Chicago, USA</span></a>
+            <div class="top-options">
+                <select aria-label="Language" id="desktopLanguage">
+                    <option value="Eng">Eng</option>
+                    <option value="Bangla">Bangla</option>
+                </select>
+                <select aria-label="Currency" id="desktopCurrency">
+                    <option value="USD">USD</option>
+                    <option value="Euro">Euro</option>
+                </select>
+                <a href="./login.html" class="signin-link">
+                    Sign In / Sign Up
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main header -->
+    <header class="main-header">
+        <div class="container header-inner">
+            <button class="icon-btn mobile-menu-trigger" id="mobileMenuBtn" aria-label="Open menu"><i
+                    class="bi bi-list"></i></button>
+            <a class="brand" href="#"><img src="./Images/favicon.png" alt=""
+                    onerror="this.style.display='none'"><span>Eco<span>bazar</span></span></a>
+
+            <form class="desktop-search" id="desktopSearchForm">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="Search" aria-label="Search products">
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="header-actions">
+                <button class="icon-btn desktop-search-trigger" id="searchOpenBtn" aria-label="Search"><i
+                        class="bi bi-search"></i></button>
+                <button class="icon-btn" id="wishlistOpenBtn" aria-label="Wishlist"><i class="bi bi-heart"></i></button>
+                <span class="action-divider"></span>
+                <button class="cart-summary" id="cartOpenBtn" aria-label="Shopping cart">
+                    <span class="cart-icon-wrap"><i class="bi bi-bag"></i><small id="cartCount">0</small></span>
+                    <span class="cart-copy"><small>Shopping cart:</small><strong id="cartTotal">$0.00</strong></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Desktop navigation -->
+    <nav class="main-nav">
+        <div class="container nav-inner">
+            <div class="nav-links">
+                <a href="#" class="active">Home </a>
+                <a href="#">Shop <i class="bi bi-chevron-down"></i></a>
+                <a href="#">Pages </i></a>
+                <a href="#">Blog </a>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <a class="phone-link" href="tel:2195550114"><i class="bi bi-telephone"></i> (219) 555-0114</a>
+        </div>
+    </nav>
+
+    <!-- Mobile menu / offcanvas -->
+    <div class="mobile-menu-backdrop" id="menuBackdrop"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-head">
+            <a class="brand" href="#"><span>Eco<span>bazar</span></span></a>
+            <button class="icon-btn" id="mobileMenuClose" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="mobile-menu-body">
+            <div class="mobile-menu-tabs">
+                <button class="menu-tab active" data-tab="categories">Categories</button>
+                <button class="menu-tab" data-tab="navigation">Navigation</button>
+            </div>
+            <div class="menu-panel active" id="categoriesPanel">
+                <a href="#"><i class="bi bi-apple"></i> Fresh Fruit</a>
+                <a href="#"><i class="bi bi-carrot"></i> Vegetables</a>
+                <a href="#"><i class="bi bi-cup-straw"></i> Drinks & Juices</a>
+                <a href="#"><i class="bi bi-egg"></i> Meat & Fish</a>
+                <a href="#"><i class="bi bi-basket"></i> Grocery & Essentials</a>
+                <a href="#"><i class="bi bi-flower1"></i> Organic Products</a>
+            </div>
+            <div class="menu-panel" id="navigationPanel">
+                <a href="#">Home</a><a href="#">Shop</a><a href="#">Pages</a>
+                <a href="#">Blog</a><a href="#">About Us</a><a href="#">Contact Us</a>
+            </div>
+            <div class="mobile-settings">
+                <p>Preferences</p>
+                <label for="mobileLanguage">Language</label>
+                <select id="mobileLanguage">
+                    <option value="Eng">English</option>
+                    <option value="Bangla">বাংলা</option>
+                </select>
+                <label for="mobileCurrency">Currency</label>
+                <select id="mobileCurrency">
+                    <option value="USD">USD ($)</option>
+                    <option value="Euro">Euro (€)</option>
+                </select>
+                <a href="./login.html" class="mobile-signin">Sign In / Sign Up</a>
+            </div>
+            <a class="phone-link mobile-phone" href="tel:2195550114"><i class="bi bi-telephone"></i> (219) 555-0114</a>
+        </div>
+    </aside>
+
+    <main class="container page-content">
+        <!-- Hero slider: replace these image paths with your own banner photos -->
+        <section class="hero-slider" aria-label="Featured promotions">
+            <div class="hero-slide active">
+                <div class="hero-copy">
+                    <span class="eyebrow">WELCOME TO SHOPERY</span>
+                    <h1>Fresh &amp; Healthy<br>Organic Food</h1>
+                    <p class="sale-line">Sale up to <strong>30% OFF</strong></p>
+                    <p class="hero-note">Free shipping on all your order. We deliver, you enjoy</p>
+                    <a href="#" class="shop-button">Shop now <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <img class="hero-image" src="./Images/hero1.png" alt="Fresh organic vegetables and fruits">
+            </div>
+            <div class="hero-slide">
+                <div class="hero-copy">
+                    <span class="eyebrow">FRESH FROM THE FARM</span>
+                    <h1>Healthy Food<br>Every Day</h1>
+                    <p class="sale-line">Save up to <strong>25% OFF</strong></p>
+                    <p class="hero-note">Choose fresh produce for a healthier lifestyle</p>
+                    <a href="#" class="shop-button">Explore now <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <img class="hero-image" src="./Images/hero2.png" alt="Fresh seasonal produce">
+            </div>
+            <div class="hero-slide">
+                <div class="hero-copy">
+                    <span class="eyebrow">NATURAL &amp; ORGANIC</span>
+                    <h1>Good Food<br>Good Life</h1>
+                    <p class="sale-line">Special offer <strong>THIS WEEK</strong></p>
+                    <p class="hero-note">Quality groceries delivered right to your door</p>
+                    <a href="#" class="shop-button">Shop now <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <img class="hero-image" src="./Images/hero3.png" alt="Organic groceries">
+            </div>
+            <button class="slider-arrow prev" id="prevSlide" aria-label="Previous slide"><i
+                    class="bi bi-chevron-left"></i></button>
+            <button class="slider-arrow next" id="nextSlide" aria-label="Next slide"><i
+                    class="bi bi-chevron-right"></i></button>
+            <div class="slider-dots" id="sliderDots" aria-label="Choose slide">
+                <button class="active" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button
+                    aria-label="Slide 3"></button>
+            </div>
+        </section>
+
+        <!-- Service highlights -->
+        <section class="service-strip">
+            <article class="service-item"><i class="bi bi-truck"></i>
+                <div><strong>Free Shipping</strong><small>Free shipping on all your order</small></div>
+            </article>
+            <article class="service-item"><i class="bi bi-headset"></i>
+                <div><strong>Customer Support 24/7</strong><small>Instant access to Support</small></div>
+            </article>
+            <article class="service-item"><i class="bi bi-bag-check"></i>
+                <div><strong>100% Secure Payment</strong><small>We ensure your money is safe</small></div>
+            </article>
+            <article class="service-item"><i class="bi bi-box-seam"></i>
+                <div><strong>Money-Back Guarantee</strong><small>30 Days Money-Back Guarantee</small></div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Search modal -->
+    <div class="modal-layer" id="searchModal" aria-hidden="true">
+        <div class="search-modal">
+            <button class="modal-close" data-close="searchModal" aria-label="Close search"><i
+                    class="bi bi-x-lg"></i></button>
+            <span class="eyebrow">FIND YOUR FAVORITES</span>
+            <h2>What are you looking for?</h2>
+            <form class="popup-search-form" id="popupSearchForm"><i class="bi bi-search"></i><input type="search"
+                    placeholder="Search products..." aria-label="Search products"><button type="submit">Search</button>
+            </form>
+            <div class="popular-searches"><span>Popular:</span><a href="#">Vegetables</a><a href="#">Fruits</a><a
+                    href="#">Organic</a></div>
+        </div>
+    </div>
+
+    <!-- Side drawers -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true">
+        <div class="drawer-head">
+            <h3>My Wishlist</h3><button class="icon-btn drawer-close" aria-label="Close wishlist"><i
+                    class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="drawer-empty"><i class="bi bi-heart"></i>
+            <h4>Your wishlist is empty</h4>
+            <p>Save products you love and find them here.</p><button class="green-button drawer-continue">Continue
+                shopping</button>
+        </div>
+    </aside>
+    <aside class="side-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="drawer-head">
+            <h3>Shopping Cart <span id="drawerCartCount">(0)</span></h3><button class="icon-btn drawer-close"
+                aria-label="Close cart"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="drawer-empty"><i class="bi bi-bag"></i>
+            <h4>Your cart is empty</h4>
+            <p>Looks like you haven't added anything yet.</p><button class="green-button drawer-continue">Start
+                shopping</button>
+        </div>
+        <div class="cart-footer">
+            <div><span>Subtotal</span><strong id="drawerSubtotal">$0.00</strong></div><button
+                class="green-button checkout-button">Go to Checkout</button>
+        </div>
+    </aside>
+    <!-- ==============================
+     PRODUCTS SECTION
+============================== -->
+
+    <section class="products-section" id="products">
+
+        <div class="container">
+
+            <!-- Heading -->
+            <div class="section-heading reveal">
+                <span>FRESH & ORGANIC PRODUCTS</span>
+                <h2>Introducing Our Products</h2>
+                <div class="heading-line"></div>
+                <p>Discover fresh and healthy products for your everyday needs.</p>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter reveal" id="categoryFilter">
+
+                <button class="category-btn active" data-category="All">
+                    All <span>24</span>
+                </button>
+
+                <button class="category-btn" data-category="Vegetable">
+                    <i class="bi bi-carrot"></i> Vegetable
+                </button>
+
+                <button class="category-btn" data-category="Fish">
+                    <i class="bi bi-water"></i> Fish
+                </button>
+
+                <button class="category-btn" data-category="Fruit">
+                    <i class="bi bi-apple"></i> Fruit
+                </button>
+
+                <button class="category-btn" data-category="Meat">
+                    <i class="bi bi-egg-fried"></i> Meat
+                </button>
+
+                <button class="category-btn" data-category="Dairy">
+                    <i class="bi bi-cup-straw"></i> Dairy
+                </button>
+
+                <button class="category-btn" data-category="Other">
+                    <i class="bi bi-basket"></i> Other
+                </button>
+
+            </div>
+
+            <!-- Catalog Layout -->
+            <div class="catalog-layout">
+
+                <!-- Main Products -->
+                <div class="products-main" id="productsMain">
+
+                    <div class="products-top">
+                        <div>
+                            <h3 id="categoryTitle">All Products</h3>
+                            <p id="productCount">Showing all products</p>
+                        </div>
+
+                        <select id="productSort" class="product-sort">
+                            <option value="default">Default Sorting</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+                    </div>
+
+                    <!-- Products Generated by JavaScript -->
+                    <div class="products-grid" id="productsGrid"></div>
+
+                    <button class="load-more-btn" id="loadMoreBtn">
+                        Load More Products <i class="bi bi-arrow-down"></i>
+                    </button>
+
+                </div>
+
+                <!-- Sidebar / Bottom Sections -->
+                <aside class="product-aside">
+
+                    <!-- Hot Deals -->
+                    <div class="variety-column">
+                        <div class="variety-heading">
+                            <h3>Hot Deals</h3>
+                            <span>Special Offers</span>
+                        </div>
+
+                        <div class="variety-products" id="hotDeals"></div>
+                    </div>
+
+                    <!-- Best Seller -->
+                    <div class="variety-column">
+                        <div class="variety-heading">
+                            <h3>Best Seller</h3>
+                            <span>Popular Products</span>
+                        </div>
+
+                        <div class="variety-products" id="bestSellers"></div>
+                    </div>
+
+                    <!-- Top Rated -->
+                    <div class="variety-column">
+                        <div class="variety-heading">
+                            <h3>Top Rated</h3>
+                            <span>Customer Favorites</span>
+                        </div>
+
+                        <div class="variety-products" id="topRated"></div>
+                    </div>
+                    <!-- 
+                Advertisement -->
+                    <!-- <div class="product-advertisement">
+                    <span>SUMMER SALE</span>
+                    <h2>75% OFF</h2>
+                    <p>Fresh food, better living.</p>
+                    <a href="#products" class="ad-shop-btn">
+                        Shop Now <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <img src="./Images/summer-sale.png"
+                         alt="Fresh vegetables summer sale">
+                </div> -->
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ==============================
+     PRODUCT POPUP
+============================== -->
+
+    <div class="product-modal" id="productModal">
+
+        <div class="product-modal-content">
+
+            <button class="product-modal-close" id="closeProductModal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+
+            <div class="modal-product-image">
+                <img src="" id="modalProductImage" alt="Product">
+            </div>
+
+            <div class="modal-product-info">
+
+                <span class="modal-category" id="modalCategory"></span>
+
+                <h2 id="modalProductName"></h2>
+
+                <div class="stars">★★★★★</div>
+
+                <h3 id="modalProductPrice"></h3>
+
+                <p>
+                    Fresh quality products, carefully selected for your
+                    everyday needs. Enjoy quality and freshness with every purchase.
+                </p>
+
+                <div class="quantity-control">
+                    <button id="quantityMinus">−</button>
+                    <span id="quantityValue">1</span>
+                    <button id="quantityPlus">+</button>
+                </div>
+
+                <div class="modal-actions">
+
+                    <button class="modal-add-cart" id="modalAddCart">
+                        Add to Cart <i class="bi bi-bag"></i>
+                    </button>
+
+                    <button class="modal-wishlist" id="modalWishlist">
+                        <i class="bi bi-heart"></i>
+                    </button>
+
+                </div>
+
+                <button class="modal-buy-now" id="modalBuyNow">
+                    Buy Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Toast -->
+    <div class="product-toast" id="productToast">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>Successfully added!</span>
+    </div>
+    <!-- ADVERTISEMENT SECTION -->
+    <section class="advertisement-section">
+        <div class="container">
+
+            <div class="advertisement-grid">
+
+                <!-- MILK -->
+                <a href="#products" class="advertisement-card" onclick="filterProducts('Dairy')">
+
+                    <img src="./Images/milk-banner.png" alt="Fresh Milk Advertisement">
+
+                </a>
+
+                <!-- DRINKS -->
+                <a href="#products" class="advertisement-card" onclick="filterProducts('Drinks')">
+
+                    <img src="./Images/drink-banner.png" alt="Drinks Advertisement">
+
+                </a>
+
+                <!-- BREAKFAST -->
+                <a href="#products" class="advertisement-card" onclick="filterProducts('Breakfast')">
+
+                    <img src="./Images/breakfast-banner.png" alt="Breakfast Advertisement">
+
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+    <!-- SPECIAL DEAL SECTION -->
+    <section class="special-deal-section">
+
+        <div class="container">
+
+            <div class="special-deal-wrapper">
+
+                <!-- LEFT IMAGE -->
+                <div class="deal-image deal-left">
+                    <img src="./Images/stopwatch1.png" alt="Fresh Organic Vegetables">
+                </div>
+
+
+                <!-- CENTER CONTENT -->
+                <div class="deal-content">
+
+                    <span class="deal-eyebrow">BEST DEALS</span>
+
+                    <h2>
+                        Our Special Products
+                        <br>
+                        Deal of the Month
+                    </h2>
+
+                    <p class="deal-description">
+                        Get fresh and organic products at exclusive prices.
+                        Don't miss this special offer!
+                    </p>
+
+
+                    <!-- COUNTDOWN TIMER -->
+                    <div class="countdown-timer">
+
+                        <div class="timer-box">
+                            <strong id="dealDays">00</strong>
+                            <span>DAYS</span>
+                        </div>
+
+                        <div class="timer-separator">:</div>
+
+                        <div class="timer-box">
+                            <strong id="dealHours">00</strong>
+                            <span>HOURS</span>
+                        </div>
+
+                        <div class="timer-separator">:</div>
+
+                        <div class="timer-box">
+                            <strong id="dealMinutes">00</strong>
+                            <span>MINS</span>
+                        </div>
+
+                        <div class="timer-separator">:</div>
+
+                        <div class="timer-box">
+                            <strong id="dealSeconds">00</strong>
+                            <span>SECS</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- SHOP BUTTON -->
+                    <a href="#products" class="deal-shop-button">
+                        Shop Now
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <p id="dealExpired" class="deal-expired">
+                        This special offer has ended!
+                    </p>
+
+                </div>
+
+
+                <!-- RIGHT IMAGE -->
+                <div class="deal-image deal-right">
+
+                    <img src="./Images/stopwatch2.png" alt="Fresh Grocery Shopping">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-section" id="featuredProducts">
+
+        <div class="container">
+
+            <div class="featured-heading">
+                <span>OUR BEST COLLECTION</span>
+                <h2>Featured Products</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="featured-grid" id="featuredGrid">
+                <!-- Products generated by JavaScript -->
+            </div>
+
+        </div>
+
+    </section>
+    <!-- CUSTOMER TESTIMONIALS SECTION -->
+    <section class="testimonials-section" id="testimonials">
+
+        <div class="container">
+
+            <div class="testimonial-heading reveal">
+                <span>TESTIMONIALS</span>
+                <h2>What Our Clients Say</h2>
+                <div class="heading-line"></div>
+            </div>
+
+            <div class="testimonials-grid">
+
+                <!-- Customer 1 -->
+                <div class="testimonial-card reveal">
+
+                    <div class="testimonial-box">
+                        <i class="bi bi-quote quote-icon"></i>
+
+                        <p>
+                            "Aenean et nisl eget eros consectetur vestibulum
+                            vel id erat. Aliquam feugiat massa dui. Sed
+                            sagittis diam sit amet ante sodales semper."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-user">
+                        <img src="./Images/customer1.png" alt="Jenny Wilson">
+
+                        <h4>Jenny Wilson</h4>
+                        <span>Customer</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Customer 2 -->
+                <div class="testimonial-card reveal">
+
+                    <div class="testimonial-box">
+                        <i class="bi bi-quote quote-icon"></i>
+
+                        <p>
+                            "Proin sed neque nec tellus malesuada ultrices
+                            eget a justo. Nullam a nibh faucibus, semper
+                            risus ac, ultricies est."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-user">
+                        <img src="./Images/customer2.png" alt="Guy Hawkins">
+
+                        <h4>Guy Hawkins</h4>
+                        <span>Customer</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Customer 3 -->
+                <div class="testimonial-card reveal">
+
+                    <div class="testimonial-box">
+                        <i class="bi bi-quote quote-icon"></i>
+
+                        <p>
+                            "Nam sed odio diam. Mauris sagittis sapien sed
+                            convallis cursus. Proin mattis ultrices urna
+                            ac eleifend. Cras vel nisi nec lectus."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-user">
+                        <img src="./Images/customer3.png" alt="Kathryn Murphy">
+
+                        <h4>Kathryn Murphy</h4>
+                        <span>Customer</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section class="farm-video-section">
+        <div class="container">
+
+            <div class="farm-video-wrapper">
+
+                <video id="farmVideo" class="farm-video" poster="./Images/video-thumbnail.jpg" playsinline
+                    preload="metadata" loop controls>
+
+                    <source src="./Images/farm-video.mp4" type="video/mp4">
+
+                    Your browser does not support HTML5 video.
+
+                </video>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LATEST NEWS SECTION -->
+    <section class="latest-news-section" id="latestNews">
+
+        <div class="container">
+
+            <div class="news-section-heading">
+                <span>LATEST UPDATES</span>
+                <h2>Latest News</h2>
+                <div class="news-heading-line"></div>
+                <p>Discover the latest stories about fresh food and agriculture.</p>
+            </div>
+
+            <div class="latest-news-grid">
+
+                <!-- NEWS 1 -->
+                <a href="https://www.bssnews.net/agriculture-news/450773" target="_blank" rel="noopener noreferrer"
+                    class="news-card">
+
+                    <div class="news-image">
+                        <img src="./Images/news-vegetable.jpg" alt="Fresh vegetables from organic farming">
+
+                        <div class="news-date">
+                            <strong>27</strong>
+                            <span>NOV</span>
+                        </div>
+                    </div>
+
+                    <div class="news-content">
+                        <span class="news-category">ORGANIC FARMING</span>
+
+                        <h3>Dinajpur Youth Finds Success in Safe Vegetable Farming</h3>
+
+                        <p>
+                            A young entrepreneur in Dinajpur is inspiring others
+                            through chemical-free vegetable production and
+                            organic farming practices.
+                        </p>
+
+                        <div class="news-read-more">
+                            Read Full Story <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                </a>
+
+
+                <!-- NEWS 2 -->
+                <a href="https://www.dhakatribune.com/amp/bangladesh/nation/425430/satkhira-woman-farmer-leads-push-for-safe"
+                    target="_blank" rel="noopener noreferrer" class="news-card">
+
+                    <div class="news-image">
+                        <img src="./Images/news-farming.jpg" alt="Woman farmer practising sustainable agriculture">
+
+                        <div class="news-date">
+                            <strong>22</strong>
+                            <span>NOV</span>
+                        </div>
+                    </div>
+
+                    <div class="news-content">
+                        <span class="news-category">SUSTAINABLE AGRICULTURE</span>
+
+                        <h3>Satkhira Woman Farmer Leads Push for Safe Agriculture</h3>
+
+                        <p>
+                            A woman farmer is encouraging chemical-free farming
+                            in coastal Bangladesh using organic fertilizers
+                            and natural pesticides.
+                        </p>
+
+                        <div class="news-read-more">
+                            Read Full Story <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                </a>
+
+
+                <!-- NEWS 3 -->
+                <a href="https://www.thedailystar.net/news/bangladesh/news/food-preservation-tech-cut-post-harvest-losses-4311636"
+                    target="_blank" rel="noopener noreferrer" class="news-card">
+
+                    <div class="news-image">
+                        <img src="./Images/news-fruits.jpg" alt="Fresh fruits and agricultural produce">
+
+                        <div class="news-date">
+                            <strong>31</strong>
+                            <span>OCT</span>
+                        </div>
+                    </div>
+
+                    <div class="news-content">
+                        <span class="news-category">FOOD TECHNOLOGY</span>
+
+                        <h3>Food Preservation Technology to Cut Post-Harvest Losses</h3>
+
+                        <p>
+                            A new preservation facility in Gazipur aims to
+                            extend the shelf life of agricultural produce
+                            and reduce food losses.
+                        </p>
+
+                        <div class="news-read-more">
+                            Read Full Story <i class="bi bi-arrow-right"></i>
+                        </div>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+     NEWSLETTER SECTION
+========================= -->
+
+    <section class="newsletter-section">
+        <div class="container newsletter-container">
+
+            <a href="#" class="footer-brand">
+                <img src="./Images/logo.png" alt="EcoBazar Logo">
+            </a>
+
+            <div class="newsletter-content">
+                <h3>Subscribe our Newsletter</h3>
+                <p>Stay updated with our latest offers and fresh products.</p>
+            </div>
+
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Your email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+     MAIN FOOTER
+========================= -->
+
+    <footer class="main-footer">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <!-- ABOUT -->
+                <div class="footer-column footer-about">
+
+                    <h3>About Ecobazar</h3>
+
+                    <p>
+                        Morbi cursus porttitor enim lobortis molestie.
+                        Duis gravida turpis dui, eget bibendum magna
+                        congue nec.
+                    </p>
+
+                    <div class="footer-contact">
+                        <a href="tel:2195550114">(219) 555-0114</a>
+                        <span>or</span>
+                        <a href="mailto:proxy@gmail.com">Proxy@gmail.com</a>
+                    </div>
+
+                </div>
+
+
+                <!-- MY ACCOUNT -->
+                <div class="footer-column">
+
+                    <h3>My Account</h3>
+
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="#">Shopping Cart</a></li>
+                        <li><a href="#">Wishlist</a></li>
+                        <li><a href="#">Settings</a></li>
+                    </ul>
+
+                </div>
+
+
+                <!-- HELPS -->
+                <div class="footer-column">
+
+                    <h3>Helps</h3>
+
+                    <ul>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+
+                </div>
+
+
+                <!-- PROXY -->
+                <div class="footer-column">
+
+                    <h3>Proxy</h3>
+
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Product</a></li>
+                        <li><a href="#">Products Details</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+
+                </div>
+
+
+                <!-- INSTAGRAM -->
+                <div class="footer-column instagram-column">
+
+                    <h3>Instagram</h3>
+
+                    <div class="instagram-gallery">
+
+                        <a href="#">
+                            <img src="./Images/instagram1.png" alt="Instagram post 1">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram2.png" alt="Instagram post 2">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram3.png" alt="Instagram post 3">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram4.png" alt="Instagram post 4">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram5.png" alt="Instagram post 5">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram6.png" alt="Instagram post 6">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram7.png" alt="Instagram post 7">
+                        </a>
+
+                        <a href="#">
+                            <img src="./Images/instagram8.png" alt="Instagram post 8">
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOOTER BOTTOM -->
+            <div class="footer-bottom">
+
+                <div class="footer-social">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+
+                    <a href="#" aria-label="Pinterest">
+                        <i class="bi bi-pinterest"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                </div>
+
+
+                <p class="copyright">
+                    © Ecobazar eCommerce. All Rights Reserved.
+                </p>
+
+
+                <!-- PAYMENT METHODS -->
+                <div class="payment-methods">
+
+                    <span class="payment-logo apple-pay">
+                        <i class="bi bi-apple"></i> Pay
+                    </span>
+
+                    <span class="payment-logo visa">VISA</span>
+
+                    <span class="payment-logo discover">DISCOVER</span>
+
+                    <span class="payment-logo mastercard">
+                        <i class="bi bi-circle-fill"></i>
+                        <i class="bi bi-circle-fill"></i>
+                    </span>
+
+                    <span class="payment-logo secure">
+                        <i class="bi bi-shield-lock"></i>
+                        Secure<br>Payment
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="./js/script.js"></script>
+</body>
+
+</html>

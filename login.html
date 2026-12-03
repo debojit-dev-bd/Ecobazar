@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your EcoBazar account.">
+  <title>Sign In | EcoBazar</title>
+
+  <link rel="shortcut icon" href="./Images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+  <!-- Reuses the main EcoBazar stylesheet -->
+  <link rel="stylesheet" href="./CSS/style.css">
+  <!-- Login-page-only styles -->
+  <link rel="stylesheet" href="./CSS/login.css">
+</head>
+
+<body class="login-page">
+
+  <!-- TOP STRIP -->
+  <div class="top-strip login-top-strip">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="store-location" href="index.html">
+        <i class="bi bi-geo-alt"></i>
+        <span>Store Location: Lincoln- 344, Illinois, Chicago, USA</span>
+      </a>
+
+      <div class="top-options">
+        <select aria-label="Language" id="desktopLanguage">
+          <option value="Eng">Eng</option>
+          <option value="Bangla">Bangla</option>
+        </select>
+        <select aria-label="Currency" id="desktopCurrency">
+          <option value="USD">USD</option>
+          <option value="Euro">Euro</option>
+        </select>
+        <a href="./login.html" class="signin-link">Sign In / Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="main-header login-main-header">
+    <div class="container header-inner">
+      <button class="icon-btn login-mobile-menu-btn" id="loginMenuBtn"
+              type="button" aria-label="Open navigation" aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+
+      <a class="brand" href="./index.html" aria-label="EcoBazar home">
+        <img src="./Images/favicon.png" alt="">
+        <span>Eco<span>bazar</span></span>
+      </a>
+
+      <form class="desktop-search login-header-search" action="./index.html#products" method="get">
+        <i class="bi bi-search"></i>
+        <input type="search" name="q" placeholder="Search" aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <a class="icon-btn" href="./index.html#wishlistDrawer" aria-label="Wishlist">
+          <i class="bi bi-heart"></i>
+        </a>
+        <span class="action-divider"></span>
+        <a class="cart-summary" href="./index.html#cartDrawer" aria-label="Shopping cart">
+          <span class="cart-icon-wrap">
+            <i class="bi bi-bag"></i>
+            <small>0</small>
+          </span>
+          <span class="cart-copy">
+            <small>Shopping cart:</small>
+            <strong>$0.00</strong>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav login-main-nav" id="loginNavigation">
+    <div class="container nav-inner">
+      <div class="nav-links">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./index.html#products">Shop <i class="bi bi-chevron-down"></i></a>
+        <a href="./index.html#featuredProducts">Pages</a>
+        <a href="./index.html#latestNews">Blog</a>
+        <a href="./index.html#about">About Us</a>
+        <a href="./index.html#contact">Contact Us</a>
+      </div>
+      <a class="phone-link" href="tel:2195550114">
+        <i class="bi bi-telephone"></i> (219) 555-0114
+      </a>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB / FRUIT BANNER
+       Replace login-banner.jpg with your own fruit banner image. -->
+  <section class="login-breadcrumb">
+    <img src="./Images/Breadcrumbs.png" alt="" class="login-banner-image">
+    <div class="login-banner-overlay"></div>
+    <div class="container login-breadcrumb-content">
+      <a href="./index.html"><i class="bi bi-house-door"></i></a>
+      <i class="bi bi-chevron-right breadcrumb-chevron"></i>
+      <span>Account</span>
+      <i class="bi bi-chevron-right breadcrumb-chevron"></i>
+      <strong>Login</strong>
+    </div>
+  </section>
+
+  <!-- LOGIN AREA -->
+  <main class="login-main">
+    <div class="login-glow login-glow-one"></div>
+    <div class="login-glow login-glow-two"></div>
+
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="login-card-top">
+        <div class="login-icon"><i class="bi bi-person"></i></div>
+        <span class="login-eyebrow">WELCOME BACK</span>
+        <h1 id="loginTitle">Sign In</h1>
+        <p>Welcome back! Please enter your details.</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="login-field">
+          <label for="loginEmail">Email Address</label>
+          <div class="login-input-wrap">
+            <i class="bi bi-envelope"></i>
+            <input type="email" id="loginEmail" name="email"
+                   placeholder="Enter your email address" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="loginPassword">Password</label>
+          <div class="login-input-wrap">
+            <i class="bi bi-lock"></i>
+            <input type="password" id="loginPassword" name="password"
+                   placeholder="Enter your password" autocomplete="current-password"
+                   minlength="6" required>
+            <button type="button" class="password-toggle" id="passwordToggle"
+                    aria-label="Show password" aria-pressed="false">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-form-options">
+          <label class="remember-option">
+            <input type="checkbox" id="rememberMe" name="remember">
+            <span class="custom-check"></span>
+            <span>Remember me</span>
+          </label>
+          <a href="#" id="forgotPassword">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="login-submit-btn">
+          <span>Login</span>
+          <i class="bi bi-arrow-right"></i>
+        </button>
+
+        <p class="login-feedback" id="loginFeedback" role="status" aria-live="polite"></p>
+
+        <div class="login-divider"><span>OR</span></div>
+
+        <p class="register-prompt">
+          Don't have an account?
+          <a href="./register.html">Register Now</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section login-newsletter">
+    <div class="container newsletter-container">
+      <a href="./index.html" class="footer-brand">
+        <img src="./Images/logo.png" alt="EcoBazar Logo">
+      </a>
+
+      <div class="newsletter-content">
+        <h3>Subscribe our Newsletter</h3>
+        <p>Stay updated with our latest offers and fresh products.</p>
+      </div>
+
+      <form class="newsletter-form" id="loginNewsletterForm">
+        <input type="email" placeholder="Your email address" aria-label="Your email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="main-footer login-footer">
+    <div class="container">
+      <div class="footer-content">
+
+        <div class="footer-column footer-about">
+          <a href="./index.html" class="login-footer-logo">
+            <img src="./Images/logo.png" alt="EcoBazar">
+          </a>
+          <p>
+            Morbi cursus porttitor enim lobortis molestie.
+            Duis gravida turpis dui, eget bibendum magna congue nec.
+          </p>
+          <div class="footer-contact">
+            <a href="tel:2195550114">(219) 555-0114</a>
+            <span>or</span>
+            <a href="mailto:proxy@gmail.com">Proxy@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>My Account</h3>
+          <ul>
+            <li><a href="./login.html">My Account</a></li>
+            <li><a href="./index.html">Order History</a></li>
+            <li><a href="./index.html#cartDrawer">Shopping Cart</a></li>
+            <li><a href="./index.html#wishlistDrawer">Wishlist</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Helps</h3>
+          <ul>
+            <li><a href="./index.html#contact">Contact</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Proxy</h3>
+          <ul>
+            <li><a href="./index.html#about">About</a></li>
+            <li><a href="./index.html#products">Shop</a></li>
+            <li><a href="./index.html#products">Product</a></li>
+            <li><a href="./index.html#products">Products Details</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Categories</h3>
+          <ul>
+            <li><a href="./index.html#products">Fruit &amp; Vegetables</a></li>
+            <li><a href="./index.html#products">Meat &amp; Fish</a></li>
+            <li><a href="./index.html#products">Bread &amp; Bakery</a></li>
+            <li><a href="./index.html#products">Beauty &amp; Health</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+
+        <p class="copyright">© EcoBazar eCommerce. All Rights Reserved.</p>
+
+        <div class="payment-methods">
+          <span class="payment-logo apple-pay"><i class="bi bi-apple"></i> Pay</span>
+          <span class="payment-logo visa">VISA</span>
+          <span class="payment-logo discover">DISCOVER</span>
+          <span class="payment-logo mastercard"><i class="bi bi-circle-fill"></i><i class="bi bi-circle-fill"></i></span>
+          <span class="payment-logo secure"><i class="bi bi-shield-lock"></i> Secure Payment</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/login.js"></script>
+  <!-- Load the shared script only if it is written defensively for pages
+       where Home-page-only elements (productsGrid, cartDrawer, etc.) are absent. -->
+  <script src="./js/script.js"></script>
+</body>
+</html>

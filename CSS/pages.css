@@ -680,3 +680,22 @@ a { transition: color .2s; }
 @keyframes ebRise { from { opacity: 0; translate: 0 24px; } }
 @keyframes ebFloat { 50% { translate: 0 -10px; } }
 @keyframes ebDrop { from { translate: 0 -100%; } }
+
+/* ===== Real-phone fixes ===== */
+/* Popups: stop the grid column growing wider than the screen */
+.modal-layer, .nl-popup { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.nl-popup-box, #searchModal .search-modal { min-width: 0; max-width: 100%; max-height: 100dvh; overflow-y: auto; }
+.nl-popup-body, .nl-popup-img, #searchModal .popup-search-form { min-width: 0; }
+.products-section .heading-line { margin-bottom: 22px; }
+.products-section .section-heading p { line-height: 1.7; }
+@media (max-width: 767.98px) {
+  .nl-popup-box { grid-template-columns: minmax(0, 1fr); }
+  .nl-popup-body h2 { font-size: 21px; }
+  .nl-check { flex-wrap: wrap; }
+  .product-hover button { width: 34px; height: 34px; font-size: 16px; }
+  .product-hover .wishlist-btn i { transform: translateY(1px); }
+}
+@media (max-width: 380px) {
+  .popup-search-form button { padding: 0 12px; }
+  .popular-searches a { padding: 7px 11px; }
+}

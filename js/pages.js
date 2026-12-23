@@ -139,9 +139,9 @@
     $('#pdTags').innerHTML = p.tags.map(t => `<a href="shop.html?tag=${encodeURIComponent(t)}">${t}</a>`).join(' ');
     /* gallery */
     const main = $('#mainImg'), thumbs = $('#thumbs'), wrap = $('.pd-main');
-    thumbs.innerHTML = p.gallery.map((g, i) => { const local = `./Images/Products/${g}`; const online = EB.photos[g] || local; return `<button class="thumb ${i === 0 ? 'on' : ''}" data-i="${i}"><img src="${online}" data-fallback="${imgSrc(p)}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.onerror=null}" alt="${esc(p.name)} view ${i + 1}"></button>`; }).join('');
+    thumbs.innerHTML = p.gallery.map((g, i) => { const local = `./Images/Products/${g}`; const alt = i && !EB.photos[g]; const online = EB.photos[g] || (i ? imgSrc(p) : local); return `<button class="thumb ${i === 0 ? 'on' : ''} ${alt ? 'alt v' + i : ''}" data-i="${i}"><img src="${online}" data-fallback="${imgSrc(p)}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.onerror=null}" alt="${esc(p.name)} view ${i + 1}"></button>`; }).join('');
     let cur = 0;
-    const setImg = i => { cur = (i + p.gallery.length) % p.gallery.length; const src = $$('.thumb img', thumbs)[cur].src; main.classList.add('swap'); setTimeout(() => { main.src = src; main.classList.remove('swap'); }, 160); $$('.thumb', thumbs).forEach((t, k) => t.classList.toggle('on', k === cur)); };
+    const setImg = i => { cur = (i + p.gallery.length) % p.gallery.length; const src = $$('.thumb img', thumbs)[cur].src; const t = $$('.thumb', thumbs)[cur]; wrap.dataset.view = t.classList.contains('alt') ? cur : 0; main.classList.add('swap'); setTimeout(() => { main.src = src; main.classList.remove('swap'); }, 160); $$('.thumb', thumbs).forEach((t, k) => t.classList.toggle('on', k === cur)); };
     main.src = imgSrc(p); main.alt = p.name;
     thumbs.addEventListener('click', e => { const b = e.target.closest('.thumb'); if (b) setImg(+b.dataset.i); });
     $('#thumbUp').addEventListener('click', () => setImg(cur - 1)); $('#thumbDown').addEventListener('click', () => setImg(cur + 1));

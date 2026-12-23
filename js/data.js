@@ -61,6 +61,21 @@ EB.photos = {
   "watermelon.jpg": "https://commons.wikimedia.org/wiki/Special:FilePath/Watermelon_cross_BNC.jpg?width=500"
 };
 
+/* Transparent PNG cut-outs; if one fails to load, the previous photo is used */
+(function () {
+  const png = { cauliflower: 'cauliflower', mango: 'mango', tilapia: 'tilapia', okra: 'okra', 'orange-juice': 'orange_juice', 'green-tea': 'green_tea', 'soft-drink': 'coca_cola', 'corn-flakes': 'corn_flakes', watermelon: 'watermelon' };
+  const backup = {};
+  Object.keys(png).forEach(k => {
+    const url = 'https://www.themealdb.com/images/ingredients/' + png[k] + '-Medium.png';
+    backup[url] = EB.photos[k + '.jpg'];
+    EB.photos[k + '.jpg'] = url;
+  });
+  document.addEventListener('error', e => {
+    const img = e.target, old = backup[img.getAttribute && img.getAttribute('src')];
+    if (old) { e.stopImmediatePropagation(); img.src = old; }
+  }, true);
+})();
+
 /* Extra product gallery photos */
 Object.assign(EB.photos, {
   "cabbage-2.jpg": "https://commons.wikimedia.org/wiki/Special:FilePath/A_large_cabbage.jpg?width=500",

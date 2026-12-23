@@ -611,3 +611,72 @@ a { transition: color .2s; }
 /* home 4 ads: keep text readable over bright photos */
 .ad-a { background-image: linear-gradient(90deg, rgba(0,20,2,.75), rgba(0,20,2,.35) 45%, transparent 70%), url(../Images/ad-fruit.jpg), linear-gradient(120deg, #1b3a1d, #2c742f); }
 .news-card .news-image { height: auto; aspect-ratio: 424 / 324; }
+
+/* ===== Fixes and mobile polish ===== */
+.product-hover button, .featured-hover-actions button, .wishlist-btn { padding: 0; display: inline-grid; place-items: center; line-height: 1; aspect-ratio: 1; flex-shrink: 0; }
+.wishlist-btn i, .wishlist-btn i::before { display: block; line-height: 1; vertical-align: 0; }
+.products-section .section-heading { margin-bottom: 34px; }
+.special-deal-section { padding-bottom: 0; }
+.deal-right { align-self: end; }
+.deal-right img { object-position: center bottom; }
+.thumb.v1 img, .pd-main[data-view="1"] #mainImg { scale: 1.35; }
+.thumb.v2 img, .pd-main[data-view="2"] #mainImg { rotate: -12deg; }
+.thumb.v3 img, .pd-main[data-view="3"] #mainImg { scale: -1 1; }
+.thumb, .pd-main { overflow: hidden; }
+
+@media (max-width: 767.98px) {
+  /* Hot Deals / Best Seller / Top Rated were stacked in one grid cell */
+  .catalog-layout { display: flex; flex-direction: column; }
+  .products-main { order: -1; }
+  .products-top { flex-wrap: wrap; }
+  .product-sort { appearance: none; max-width: none; min-width: 170px; font-size: 12px; padding: 10px 36px 10px 14px; border-radius: 30px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2300b207' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; }
+
+  /* Search: top sheet */
+  #searchModal { align-items: flex-start; place-items: start stretch; padding: 0; }
+  #searchModal .search-modal { width: 100%; border-radius: 0 0 28px 28px; padding: 58px 20px 26px; text-align: center; background: linear-gradient(170deg, #e4f6e0, #fff 65%); }
+  #searchModal .modal-close { width: 36px; height: 36px; border-radius: 50%; background: #fff; box-shadow: 0 3px 12px #0001; }
+  #searchModal .popup-search-form { height: 54px; border: 2px solid #00b207; border-radius: 40px; background: #fff; padding: 4px; }
+  #searchModal .popup-search-form button { border-radius: 30px; padding: 0 18px; font-size: 12px; }
+  #searchModal .popup-search-form input { font-size: 16px; }
+  .popular-searches { justify-content: center; align-items: center; font-size: 12px; }
+  .popular-searches a { padding: 8px 14px; border-radius: 30px; background: #fff; border: 1px solid #cfe8cc; }
+
+  /* Newsletter */
+  .newsletter-section { padding: 36px 0; background: linear-gradient(160deg, #e3f5df, #f6fbf4); }
+  .newsletter-container { flex-direction: column; align-items: stretch; text-align: center; gap: 16px; }
+  .newsletter-container .footer-brand { align-self: center; }
+  .newsletter-content { flex: none; }
+  .newsletter-section .newsletter-form { flex-direction: column; gap: 10px; background: none; border: 0; padding: 0; width: 100%; }
+  .newsletter-section .newsletter-form input { flex: none; width: 100%; background: #fff; border: 1px solid #cfe3cc; border-radius: 40px; padding: 14px 18px; font-size: 16px; text-align: center; }
+  .newsletter-section .newsletter-form button { width: 100%; padding: 14px; box-shadow: 0 8px 18px #00b20740; }
+
+  /* Cards and motion */
+  .product-card, .service-strip, .mini-product { border-radius: 14px; }
+  .advertisement-card { display: block; border-radius: 16px; overflow: hidden; }
+  .product-card:active, .mini-product:active, .advertisement-card:active, .load-more-btn:active { scale: .97; }
+}
+
+@media (max-width: 575px) {
+  /* Deal: vegetables sit behind the farmer, flush with the section bottom */
+  .special-deal-section { padding: 30px 15px 0; overflow: hidden; }
+  .special-deal-section .container { padding-bottom: 0; }
+  .special-deal-wrapper { display: grid; grid-template-columns: 100%; gap: 0; }
+  .special-deal-wrapper .deal-content { grid-area: 1 / 1; }
+  .special-deal-wrapper .deal-left, .special-deal-wrapper .deal-right { grid-area: 2 / 1; align-self: end; margin: 0; }
+  .special-deal-wrapper .deal-left { height: 210px; margin-bottom: 40px; z-index: 0; }
+  .special-deal-wrapper .deal-right { height: 270px; z-index: 1; width: 82%; justify-self: center; }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .hero-slide.active .hero-copy { animation: ebRise .7s ease both; }
+  .hero-slide.active .hero-image { animation: ebFloat 4s ease-in-out infinite; }
+  #searchModal.active .search-modal, #searchModal.open .search-modal { animation: ebDrop .4s ease; }
+  .deal-left img { animation: ebFloat 6s ease-in-out infinite; }
+  @supports (animation-timeline: view()) {
+    .product-card, .mini-product, .advertisement-card, .service-item { animation: ebRise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes ebRise { from { opacity: 0; translate: 0 24px; } }
+@keyframes ebFloat { 50% { translate: 0 -10px; } }
+@keyframes ebDrop { from { translate: 0 -100%; } }

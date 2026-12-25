@@ -291,6 +291,7 @@
       <button class="modal-close" data-close="searchModal" aria-label="Close search"><i class="bi bi-x-lg"></i></button>
       <span class="eyebrow">FIND YOUR FAVORITES</span><h2>What are you looking for?</h2>
       <form class="popup-search-form" id="popupSearchForm" action="shop.html"><i class="bi bi-search"></i><input type="search" name="q" placeholder="Search products..." aria-label="Search products"><button type="submit">Search</button></form>
+      <div class="m-suggest" id="mSuggest" aria-live="polite"></div>
       <div class="popular-searches"><span>Popular:</span><a href="shop.html?cat=Vegetable">Vegetables</a><a href="shop.html?cat=Fruit">Fruits</a><a href="shop.html?q=organic">Organic</a></div>
     </div></div>
 
@@ -489,6 +490,17 @@
     });
     // logout links
     document.addEventListener('click', e => { if (e.target.closest('[data-logout]')) { e.preventDefault(); Auth.logout(); } });
+    // phone and tablet search: picks before typing, matches while typing
+    const mInp = $('#popupSearchForm input'), mBox = $('#mSuggest');
+    if (mInp && mBox) {
+      const draw = () => {
+        const q = mInp.value.trim().toLowerCase();
+        const list = q ? products.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)) : products.filter(p => p.stock > 0).sort((a, b) => b.rating - a.rating);
+        mBox.innerHTML = `<h3>${q ? 'Matching products' : 'Recommended for you'}</h3>` + (list.length ? list.slice(0, 6).map(p => `<a href="${productUrl(p)}"><img src="${imgSrc(p)}" alt=""><span>${esc(p.name)}</span><b>${money(p.price)}</b></a>`).join('') : '<p>No products found. Try another name.</p>');
+      };
+      mInp.addEventListener('input', draw);
+      $('#searchOpenBtn')?.addEventListener('click', draw);
+    }
     // search suggestions
     const inp = $('#hdrSearch'), box = $('#searchSuggest');
     if (inp && box) {

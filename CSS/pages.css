@@ -702,3 +702,10 @@ a { transition: color .2s; }
 
 .card-qty{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:6px}
 .card-qty button{width:26px;height:26px;border:1px solid #ddd;border-radius:50%;background:transparent;color:inherit}
+
+/* mobile search recommendations */
+.m-suggest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;text-align:left}
+.m-suggest h3,.m-suggest p{grid-column:1/-1;margin:0;font-size:14px;font-weight:600}
+.m-suggest a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;border:1px solid #dcecd9;border-radius:14px;background:#fff;color:#1a1a1a;font-size:12px;text-align:center}
+.m-suggest img{width:100%;height:72px;object-fit:contain}
+.m-suggest b{color:#00b207}

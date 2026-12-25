@@ -20,3 +20,7 @@ Dashboard · Order history · Order details · Settings · Track order · Terms 
 * `js/home.js` – home sections · `js/pages.js` – code for each page
 * `CSS/style.css` – your original styles · `CSS/pages.css` – everything new + responsive rules
 * `IMAGES.md` – list of every image file the site looks for
+
+
+## Note
+Frontend-only project: login, orders and payment are simulated in the browser.

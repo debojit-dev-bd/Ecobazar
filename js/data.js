@@ -61,6 +61,21 @@ EB.photos = {
   "watermelon.jpg": "https://commons.wikimedia.org/wiki/Special:FilePath/Watermelon_cross_BNC.jpg?width=500"
 };
 
+/* Transparent PNG cut-outs; if one fails to load, the previous photo is used */
+(function () {
+  const png = { cauliflower: 'cauliflower', mango: 'mango', tilapia: 'tilapia', okra: 'okra', 'orange-juice': 'orange_juice', 'green-tea': 'green_tea', 'soft-drink': 'coca_cola', 'corn-flakes': 'corn_flakes', watermelon: 'watermelon' };
+  const backup = {};
+  Object.keys(png).forEach(k => {
+    const url = 'https://www.themealdb.com/images/ingredients/' + png[k] + '-Medium.png';
+    backup[url] = EB.photos[k + '.jpg'];
+    EB.photos[k + '.jpg'] = url;
+  });
+  document.addEventListener('error', e => {
+    const img = e.target, old = backup[img.getAttribute && img.getAttribute('src')];
+    if (old) { e.stopImmediatePropagation(); img.src = old; }
+  }, true);
+})();
+
 /* Extra product gallery photos */
 Object.assign(EB.photos, {
   "cabbage-2.jpg": "https://commons.wikimedia.org/wiki/Special:FilePath/A_large_cabbage.jpg?width=500",
@@ -145,7 +160,7 @@ EB.products = [
     color: ({ Vegetable: 'Green', Fruit: 'Mixed', Fish: 'Silver', Meat: 'Red', Dairy: 'White', Drinks: 'Clear', Breakfast: 'Golden', Other: 'Golden' })[category],
     type: 'Organic',
     gallery: [image, stem + '-2.jpg', stem + '-3.jpg', stem + '-4.jpg'],
-    desc: 'Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nulla nibh diam, blandit vel consequat nec, ultrices et ipsum. Nulla varius magna a consequat pulvinar.'
+    desc: 'Fresh groceries, carefully picked and delivered to your door. '
   };
 });
 
@@ -154,47 +169,47 @@ EB.products = [
 EB.blog = [
   [1, 'Seven ways a seasonal fruit bowl keeps your family healthy', 'Food', 'blog-1.jpg', 'Nov 18'],
   [2, 'Why a squeeze of lemon makes every salad taste brighter', 'Cooking', 'blog-2.jpg', 'Nov 18'],
-  [3, 'From farm to table: how fresh vegetables reach your door', 'Vegetables', 'blog-3.jpg', 'Nov 18'],
-  [4, 'Visiting the city market: our favourite fresh produce stalls', 'Food', 'blog-4.jpg', 'Nov 18', true],
+  [3, 'From farm to table: how fresh vegetables reach your door', 'Vegetables', 'blog-3.webp', 'Nov 18'],
+  [4, 'Visiting the city market: our favourite fresh produce stalls', 'Food', 'blog-4.webp', 'Nov 18', true],
   [5, 'Colourful peppers: the easiest way to add vitamins to dinner', 'Vegetables', 'blog-5.jpg', 'Nov 18'],
   [6, 'The humble tangerine and five reasons to eat more of it', 'Fresh Fruit', 'blog-6.jpg', 'Nov 18'],
-  [7, 'Juicy oranges: storing, peeling and squeezing like a pro', 'Fresh Fruit', 'blog-7.jpg', 'Nov 18'],
+  [7, 'Juicy oranges: storing, peeling and squeezing like a pro', 'Fresh Fruit', 'blog-7.webp', 'Nov 18'],
   [8, 'Strawberry season is here, and this is how to pick the best', 'Fresh Fruit', 'blog-8.jpg', 'Nov 18'],
-  [9, 'Green limes and lemons: tart, tangy and full of vitamin C', 'Beverages', 'blog-9.jpg', 'Nov 18'],
-  [10, 'Citrus slices that turn plain water into a refreshing drink', 'Beverages', 'blog-10.jpg', 'Nov 18'],
+  [9, 'Green limes and lemons: tart, tangy and full of vitamin C', 'Beverages', 'blog-9.webp', 'Nov 18'],
+  [10, 'Citrus slices that turn plain water into a refreshing drink', 'Beverages', 'blog-10.webp', 'Nov 18'],
   [11, 'Weekend baking with whole grain bread and farm eggs', 'Bread & Bakery', 'blog-11.jpg', 'Nov 18'],
   [12, 'Beauty from the kitchen: foods that make your skin glow', 'Beauty & Health', 'blog-12.jpg', 'Nov 18']
 ].map(([id, title, cat, img, date, video], i) => ({
   id, title, cat, img, date, video: !!video,
   author: 'Admin', comments: 65 - i * 3,
   tags: ['Healthy', 'Low fat', 'Vegetarian', 'Bread', 'Vitamins'].slice(0, 2 + (i % 3)),
-  excerpt: 'Curabitur porttitor orci eget neque accumsan venenatis. Nunc fermentum, justo non vulputate dapibus, risus lacus cursus nunc.'
+  excerpt: 'Fresh groceries, carefully picked and delivered to your door. '
 }));
 EB.blogCategories = [['Fresh Fruit', 134], ['Vegetables', 150], ['Cooking', 54], ['Snacks', 47], ['Beverages', 43], ['Beauty & Health', 38], ['Bread & Bakery', 15]];
 
 /* ---------- Team ---------- */
 EB.team = [
-  ['Jenny Wilson', 'Ceo & Founder', 'team-1.jpg'],
-  ['Jane Cooper', 'Worker', 'team-2.jpg'],
-  ['Cody Fisher', 'Security Guard', 'team-3.jpg'],
-  ['Robert Fox', 'Senior Farmer Manager', 'team-4.jpg']
+  ['Jenny Wilson', 'Ceo & Founder', 'team-1.webp'],
+  ['Jane Cooper', 'Worker', 'team-2.webp'],
+  ['Cody Fisher', 'Security Guard', 'team-3.webp'],
+  ['Robert Fox', 'Senior Farmer Manager', 'team-4.webp']
 ];
 
 /* ---------- Testimonials ---------- */
 EB.testimonials = [
-  ['Robert Fox', 'Customer', 'avatar-1.jpg', 'Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna dictum, bibendum cursus velit sodales. Donec sed neque eget'],
-  ['Dianne Russell', 'Customer', 'avatar-2.jpg', 'The vegetables always arrive crisp and fresh. Delivery is on time and the packaging is eco friendly. I have not bought from a supermarket since I found Ecobazar.'],
-  ['Eleanor Pena', 'Customer', 'avatar-3.jpg', 'Great prices, great quality and the support team answered my question within minutes. The fruit basket I ordered for my mother was a big hit.'],
-  ['Jenny Wilson', 'Customer', 'customer1.png', 'Aenean et nisl eget eros consectetur vestibulum vel id erat. Aliquam feugiat massa dui. Sed sagittis diam sit amet ante sodales semper.'],
-  ['Guy Hawkins', 'Customer', 'customer2.png', 'Proin sed neque nec tellus malesuada ultrices eget a justo. Nullam a nibh faucibus, semper risus ac, ultricies est.'],
-  ['Kathryn Murphy', 'Customer', 'customer3.png', 'Nam sed odio diam. Mauris sagittis sapien sed convallis cursus. Proin mattis ultrices urna ac eleifend. Cras vel nisi nec lectus.']
+  ['Robert Fox', 'Customer', 'avatar-1.jpg', 'Fresh groceries, carefully picked and delivered to your door. '],
+  ['Dianne Russell', 'Customer', 'avatar-2.webp', 'The vegetables always arrive crisp and fresh. Delivery is on time and the packaging is eco friendly. I have not bought from a supermarket since I found Ecobazar.'],
+  ['Eleanor Pena', 'Customer', 'avatar-3.webp', 'Great prices, great quality and the support team answered my question within minutes. The fruit basket I ordered for my mother was a big hit.'],
+  ['Jenny Wilson', 'Customer', 'customer1.png', 'Fresh groceries, carefully picked and delivered to your door. '],
+  ['Guy Hawkins', 'Customer', 'customer2.png', 'Fresh groceries, carefully picked and delivered to your door. '],
+  ['Kathryn Murphy', 'Customer', 'customer3.png', 'Fresh groceries, carefully picked and delivered to your door. ']
 ];
 
 /* ---------- Reviews (product page) ---------- */
 EB.reviews = [
-  { name: 'Kristin Watson', rating: 5, when: '2 min ago', text: 'Duis at ullamcorper nulla, eu dictum eros.', img: 'avatar-4.jpg' },
+  { name: 'Kristin Watson', rating: 5, when: '2 min ago', text: 'Fresh groceries, carefully picked and delivered to your door. ', img: 'avatar-4.jpg' },
   { name: 'Jane Cooper', rating: 4, when: '30 Apr, 2021', text: 'Keep the soil evenly moist for the healthiest growth. If the sun gets too hot, Chinese cabbage tends to "bolt" or go to seed; in long periods of heat, some kind of shade may be helpful. Watch out for snails, as they will harm the plants.', img: '' },
-  { name: 'Jacob Jones', rating: 5, when: '2 min ago', text: 'Vivamus eget euismod magna. Nam sed lacinia nibh, et lacinia lacus.', img: 'avatar-5.jpg' },
+  { name: 'Jacob Jones', rating: 5, when: '2 min ago', text: 'Fresh groceries, carefully picked and delivered to your door. ', img: 'avatar-5.jpg' },
   { name: 'Ralph Edwards', rating: 5, when: '2 min ago', text: '200+ Canton Pak Choi Bok Choy Chinese Cabbage Seeds Heirloom Non-GMO Productive Brassica rapa VAR. chinensis, a.k.a. Canton\'s Choice, Bok Choi, from USA', img: 'avatar-6.jpg' },
   { name: 'Wade Warren', rating: 4, when: '1 hour ago', text: 'Fresh, crunchy and well packed. Delivery arrived earlier than expected.', img: 'avatar-7.jpg' },
   { name: 'Esther Howard', rating: 5, when: 'Yesterday', text: 'Great quality for the price. Will definitely order again next week.', img: 'avatar-8.jpg' }
@@ -202,11 +217,11 @@ EB.reviews = [
 
 /* ---------- FAQ ---------- */
 EB.faq = [
-  ['In elementum est a ante sodales iaculis.', 'Morbi porttitor ligula in nunc varius sagittis. Proin dui nisi, laoreet ut tempor ac, cursus vitae eros. Cras quis ultricies elit. Proin ac lectus arcu. Maecenas aliquet vel tellus at accumsan. Donec a eros non massa vulputate ornare. Vivamus ornare commodo ante, at commodo felis congue vitae.'],
+  ['In elementum est a ante sodales iaculis.', 'Fresh groceries, carefully picked and delivered to your door. '],
   ['Etiam lobortis massa eu nibh tempor elementum.', 'How long does delivery take? Orders placed before 2 PM are delivered the same day inside the city, and within 1–2 days everywhere else. You can follow every step from the Track Order page.'],
   ['Can I return fresh products?', 'Yes. If anything arrives damaged or not fresh, contact us within 24 hours with a photo and we will refund you or send a replacement. Our 30 day money-back guarantee covers all non-perishable items.'],
-  ['Aenean quis quam nec lacus semper dignissim.', 'We accept Cash on Delivery, PayPal, Amazon Pay and all major credit and debit cards. Every online payment is encrypted and processed through a secure gateway.'],
-  ['Nulla tincidunt eros id tempus accumsan.', 'Create a free account to save addresses, track orders, build a wishlist and get early access to special deals. Your information is never shared with third parties.']
+  ['Fresh groceries, carefully picked and delivered to your door. ', 'We accept Cash on Delivery, PayPal, Amazon Pay and all major credit and debit cards. Every online payment is encrypted and processed through a secure gateway.'],
+  ['Fresh groceries, carefully picked and delivered to your door. ', 'Create a free account to save addresses, track orders, build a wishlist and get early access to special deals. Your information is never shared with third parties.']
 ];
 
 /* ---------- Seed orders for the demo account ----------

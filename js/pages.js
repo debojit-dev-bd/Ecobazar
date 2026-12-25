@@ -139,9 +139,9 @@
     $('#pdTags').innerHTML = p.tags.map(t => `<a href="shop.html?tag=${encodeURIComponent(t)}">${t}</a>`).join(' ');
     /* gallery */
     const main = $('#mainImg'), thumbs = $('#thumbs'), wrap = $('.pd-main');
-    thumbs.innerHTML = p.gallery.map((g, i) => { const local = `./Images/Products/${g}`; const online = EB.photos[g] || local; return `<button class="thumb ${i === 0 ? 'on' : ''}" data-i="${i}"><img src="${online}" data-fallback="${imgSrc(p)}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.onerror=null}" alt="${esc(p.name)} view ${i + 1}"></button>`; }).join('');
+    thumbs.innerHTML = p.gallery.map((g, i) => { const local = `./Images/Products/${g}`; const alt = i && !EB.photos[g]; const online = EB.photos[g] || (i ? imgSrc(p) : local); return `<button class="thumb ${i === 0 ? 'on' : ''} ${alt ? 'alt v' + i : ''}" data-i="${i}"><img src="${online}" data-fallback="${imgSrc(p)}" onerror="if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback}else{this.onerror=null}" alt="${esc(p.name)} view ${i + 1}"></button>`; }).join('');
     let cur = 0;
-    const setImg = i => { cur = (i + p.gallery.length) % p.gallery.length; const src = $$('.thumb img', thumbs)[cur].src; main.classList.add('swap'); setTimeout(() => { main.src = src; main.classList.remove('swap'); }, 160); $$('.thumb', thumbs).forEach((t, k) => t.classList.toggle('on', k === cur)); };
+    const setImg = i => { cur = (i + p.gallery.length) % p.gallery.length; const src = $$('.thumb img', thumbs)[cur].src; const t = $$('.thumb', thumbs)[cur]; wrap.dataset.view = t.classList.contains('alt') ? cur : 0; main.classList.add('swap'); setTimeout(() => { main.src = src; main.classList.remove('swap'); }, 160); $$('.thumb', thumbs).forEach((t, k) => t.classList.toggle('on', k === cur)); };
     main.src = imgSrc(p); main.alt = p.name;
     thumbs.addEventListener('click', e => { const b = e.target.closest('.thumb'); if (b) setImg(+b.dataset.i); });
     $('#thumbUp').addEventListener('click', () => setImg(cur - 1)); $('#thumbDown').addEventListener('click', () => setImg(cur + 1));
@@ -294,7 +294,7 @@
 
     f.addEventListener('submit', e => {
       e.preventDefault(); V.clear(f);
-      const need = ['bfirst', 'blast', 'bstreet', 'bcountry', 'bstate', 'bzip', 'bemail', 'bphone']; if ($('#shipToggle').checked) need.push('sfirst', 'slast', 'sstreet', 'scountry', 'sstate', 'szip');
+      const need = ['bfirst', 'blast', 'bstreet', 'bcountry', 'bstate', 'bzip', 'bemail', 'bphone', 'slot']; if ($('#shipToggle').checked) need.push('sfirst', 'slast', 'sstreet', 'scountry', 'sstate', 'szip');
       let bad = V.req(f, need);
       if (!bad && !V.email(f.bemail.value)) { V.err(f.bemail, 'Enter a valid email address'); bad = f.bemail; }
       if (!bad && !V.phone(f.bphone.value)) { V.err(f.bphone, 'Enter a valid phone number'); bad = f.bphone; }
@@ -309,7 +309,7 @@
       }
       if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); bad.focus(); toast('Please fix the highlighted fields', 'error'); return; }
       const info = {
-        email: f.bemail.value.trim().toLowerCase(), payment: pay, notes: f.notes.value.trim(),
+        email: f.bemail.value.trim().toLowerCase(), payment: pay, notes: ['Delivery: ' + f.slot.value, f.notes.value.trim()].filter(Boolean).join('. '),
         billing: { first: f.bfirst.value, last: f.blast.value, company: f.bcompany.value, street: f.bstreet.value, country: f.bcountry.value, state: f.bstate.value, zip: f.bzip.value, email: f.bemail.value, phone: f.bphone.value },
         shipping_addr: null
       };
@@ -477,7 +477,7 @@
     $('#accNav').innerHTML = `<h4>Navigation</h4>` + items.map(([k, l, h, ic]) => `<a href="${h}" class="${k === active ? 'active' : ''}" ${k === 'logout' ? 'data-logout' : ''}><i class="bi ${ic}"></i>${l}</a>`).join('');
     return Auth.user();
   }
-  const orderRows = list => list.map(o => `<tr><td data-l="Order ID">#${o.id}</td><td data-l="Date">${dmy(o.date)}</td><td data-l="Total"><b>${money(Orders.total(o))}</b> <span class="muted">(${Orders.countItems(o)} Product${Orders.countItems(o) > 1 ? 's' : ''})</span></td><td data-l="Status"><span class="${statusCls(Orders.status(o))}">${Orders.status(o)}</span></td><td class="al-r"><a class="link-g" href="order-details.html?id=${o.id}">View Details</a></td></tr>`).join('');
+  const orderRows = list => list.map(o => `<tr><td data-l="Order ID">#${o.id}</td><td data-l="Date">${dmy(o.date)}</td><td data-l="Total"><b>${money(Orders.total(o))}</b> <span class="muted">(${Orders.countItems(o)} Product${Orders.countItems(o) > 1 ? 's' : ''})</span></td><td data-l="Status"><span class="${statusCls(Orders.status(o))}">${Orders.status(o)}</span></td><td class="al-r"><a class="link-g" href="order-details.html?id=${o.id}">View Details</a> <button type="button" class="link-g buy-again" data-order="${o.id}" style="border:0;background:none">Buy again</button></td></tr>`).join('');
   const orderTable = list => `<div class="tbl-wrap"><table class="eco-table orders"><thead><tr><th>Order ID</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${orderRows(list)}</tbody></table></div>`;
   const addrLines = a => a ? `${esc(a.street || '')}${a.state ? ', ' + esc(a.state) : ''}${a.zip ? ' ' + esc(a.zip) : ''}` : '';
 
@@ -488,6 +488,8 @@
     const l = Orders.forUser(u);
     $('#dbOrders').innerHTML = l.length ? orderTable(l.slice(0, 6)) : `<div class="empty-state"><i class="bi bi-receipt"></i><h3>No orders yet</h3><a class="green-button" href="shop.html">Start shopping</a></div>`;
   };
+  document.addEventListener('click', e => { const b = e.target.closest('.buy-again'); if (!b) return; const o = Orders.get(b.dataset.order); if (!o) return; o.items.forEach(i => Cart.add(i.id, i.qty)); EB.openDrawer('cart'); });
+
   P['order-history'] = () => {
     const u = accountShell('order-history'); if (!u) return; const l = Orders.forUser(u), per = 11; let page = 1;
     const draw = () => {

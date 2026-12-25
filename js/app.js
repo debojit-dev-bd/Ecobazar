@@ -344,7 +344,7 @@
     }
     return `
       <section class="nl-bar"><div class="container nl-inner">
-        <div class="nl-text"><h3 data-i18n="newsletter">${t('newsletter', 'Subscribe our Newsletter')}</h3><p>Pellentesque eu nibh eget mauris congue mattis mattis nec tellus. Phasellus imperdiet elit eu magna.</p></div>
+        <div class="nl-text"><h3 data-i18n="newsletter">${t('newsletter', 'Subscribe our Newsletter')}</h3><p>Fresh groceries, carefully picked and delivered to your door. </p></div>
         ${nl('')}${social.replace('footer-social', 'footer-social nl-social')}</div></section>
       <footer class="dark-footer"><div class="container">
         <div class="footer-content">
@@ -531,6 +531,7 @@
           <button class="quick-view-btn" aria-label="Quick view"><i class="bi bi-eye"></i></button></div></div>
       <div class="product-info"><p><a href="${productUrl(p)}">${esc(p.name)}</a></p><strong>${priceHTML(p)}</strong>
         <div class="product-bottom"><span class="stars">${stars(p.rating)}</span>
+          ${p.stock ? `<span class="card-qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><b aria-live="polite">1</b><button type="button" data-q="1" aria-label="Increase quantity">+</button></span>` : ''}
           <button class="add-cart-btn" aria-label="Add to cart" ${p.stock ? '' : 'disabled'}><i class="bi bi-bag"></i></button></div></div></div>`;
   }
   function mini(p) {
@@ -574,7 +575,9 @@
       const p = byId(host.dataset.id); if (!p) return;
       if (e.target.closest('.wishlist-btn')) { e.preventDefault(); const b = e.target.closest('.wishlist-btn'); Wish.toggle(p.id); b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 400); return; }
       if (e.target.closest('.quick-view-btn')) { e.preventDefault(); openQuickView(p); return; }
-      if (e.target.closest('.add-cart-btn')) { e.preventDefault(); Cart.add(p.id, 1, e.target.closest('.add-cart-btn')); return; }
+      const q = host.querySelector('.card-qty b'), step = e.target.closest('[data-q]');
+      if (step && q) { q.textContent = Math.max(1, Math.min(p.stock, +q.textContent + +step.dataset.q)); return; }
+      if (e.target.closest('.add-cart-btn')) { e.preventDefault(); Cart.add(p.id, q ? +q.textContent : 1, e.target.closest('.add-cart-btn')); return; }
       if (!e.target.closest('a, button')) location.href = productUrl(p);
     });
   }
@@ -604,7 +607,8 @@
     });
     let seen = false; try { seen = !!sessionStorage.getItem('eb_nlSeen'); } catch (e) { }
     if (IS_HOME && !store.get('nlHide', false) && !seen) {
-      setTimeout(() => { pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); try { sessionStorage.setItem('eb_nlSeen', '1'); } catch (e) { } }, 4000);
+      const onScroll = () => { if (scrollY + innerHeight < document.documentElement.scrollHeight * 0.6) return; removeEventListener('scroll', onScroll); pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); try { sessionStorage.setItem('eb_nlSeen', '1'); } catch (e) { } };
+      addEventListener('scroll', onScroll, { passive: true });
     }
   }
 
